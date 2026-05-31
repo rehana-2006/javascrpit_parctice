@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+</head>
+<body>
+    <h2 id="one">This is the heading</h2>
+    <div id="myparas">
+    <p>This is the first para</p>
+    <p>This is the second para</p>
+    </div>
+    <button id="last" >change</button>
+
+
+    <script>
+        const header = document.getElementById("one")
+        const paragraph = document.querySelectorAll("p")
+        const button = document.getElementById("last")
+        const para = document.getElementById("myparas")
+        button.addEventListener("click",()=>{
+            header.textContent = "This is the new heading"
+            const new_para = document.createElement("p")
+            new_para.textContent = "This is the new line"
+            para.appendChild(new_para)
+
+            paragraph.forEach((para,index) => {
+                para.textContent = `This is ${index +1 } line`
+            })
+        })
+
+    </script>
+</body>
+</html>

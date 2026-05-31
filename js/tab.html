@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Table</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Student Records</h3>
+
+<button onclick="addNextStudent()">Add Next Student</button>
+<button onclick="resetTable()">Reset Table</button>
+
+<table id="studentTable">
+    <tr>
+        <th>Name</th>
+        <th>Marks</th>
+    </tr>
+</table>
+
+<script>
+    // Two separate lists
+    const names = ["John", "Sara", "Alex", "Mira"];
+    const marks = [85, 92, 78, 88];
+
+    let index = 0;
+
+    function addNextStudent() {
+        if (index >= names.length || index >= marks.length) {
+            alert("No more elements to add!");
+            return;
+        }
+
+        const table = document.getElementById("studentTable");
+        const row = table.insertRow();
+
+        row.insertCell(0).innerText = names[index];
+        row.insertCell(1).innerText = marks[index];
+
+        index++;
+    }
+
+    function resetTable() {
+        const table = document.getElementById("studentTable");
+
+        // Clear rows except header
+        while (table.rows.length > 1) {
+            table.deleteRow(1);
+        }
+
+        index = 0;
+    }
+</script>
+
+</body>
+</html>

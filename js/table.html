@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    table {
+      border-collapse: collapse; 
+      width: 50%;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: lightgray;
+    }
+  </style>
+</head>
+<body>
+    <button id="addstudent">add new student</button>
+    <button id="removestudent">reset table</button>
+
+    <table id="table">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+        </tr>
+    </table>
+    <script>
+        const names=["rehana","jaya","princy"]
+        const marks=[89,78,45]
+        const table = document.querySelector(".table");
+
+        const addStudent = document.getElementById("addstudent");
+        addStudent.addEventListener("click", ()=>{
+            const newStudent = document.createElement("tr");
+            newStudent.innerHTML="<td></td>"
+
+        })
+    </script>
+
+</body>
+</html>
